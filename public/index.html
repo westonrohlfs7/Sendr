@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sendr</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0f172a, #1e293b);
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      transition: background 0.3s ease;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding-top: 8px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .savedCount {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .sub {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .sectionTitle {
+      font-size: 13px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: white;
+      color: #0f172a;
+    }
+
+    .selectRow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    select, textarea {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: none;
+      min-height: 86px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.24);
+    }
+
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .messageLabel {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .toneLabel {
+      font-size: 12px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .message {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .refineRow {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .button {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.08s ease;
+    }
+
+    .button:active {
+      transform: scale(0.985);
+    }
+
+    .primary {
+      background: white;
+      color: #0f172a;
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .refine {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 10px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .saved, .recent {
+      margin-top: 18px;
+    }
+
+    .saved h3, .recent h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .savedItem {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .savedMeta {
+      font-size: 12px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .savedText {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="logo">SENDR</div>
+      <div class="savedCount" id="savedCount">Saved: 0</div>
+    </div>
+
+    <h1>Say what you can’t say.</h1>
+    <p class="sub">Pick the feeling, who it’s for, the tone, and what happened. Get a message you can send right now.</p>
+
+    <div class="sectionTitle">What are you feeling?</div>
+    <div class="grid">
+      <button class="chip active" data-feeling="overwhelmed">Overwhelmed</button>
+      <button class="chip" data-feeling="not_okay">Not Okay</button>
+      <button class="chip" data-feeling="need_space">Need Space</button>
+      <button class="chip" data-feeling="burned_out">Burned Out</button>
+      <button class="chip" data-feeling="miss_you">Miss You</button>
+      <button class="chip" data-feeling="love_you">Love You</button>
+      <button class="chip" data-feeling="stressed">Stressed</button>
+      <button class="chip" data-feeling="thinking_of_you">Thinking Of You</button>
+    </div>
+
+    <div class="selectRow">
+      <select id="person">
+        <option value="partner">Partner</option>
+        <option value="friend">Friend</option>
+        <option value="family">Family</option>
+        <option value="anyone">Anyone</option>
+      </select>
+
+      <select id="tone">
+        <option value="soft">Soft</option>
+        <option value="honest">Honest</option>
+        <option value="direct">Direct</option>
+      </select>
+    </div>
+
+    <textarea id="context" placeholder="Optional: what happened?"></textarea>
+
+    <div class="card">
+      <div class="label">Message</div>
+      <div class="messageLabel" id="messageLabel">Overwhelmed</div>
+      <div class="toneLabel" id="toneUsed">Tone: Soft</div>
+      <div class="message" id="message">Pick a feeling and generate a message.</div>
+    </div>
+
+    <button class="button primary" onclick="generateMessage()">Generate Message</button>
+
+    <div class="refineRow">
+      <button class="refine" onclick="refineMessage('softer')">Make It Softer</button>
+      <button class="refine" onclick="refineMessage('shorter')">Make It Shorter</button>
+      <button class="refine" onclick="refineMessage('firmer')">Make It Firmer</button>
+    </div>
+
+    <button class="button secondary" onclick="copyMessage()">Copy</button>
+    <button class="button secondary" onclick="shareMessage()">Share</button>
+    <button class="button secondary" onclick="saveMessage()">Save</button>
+
+    <div class="recent">
+      <h3>Recent Messages</h3>
+      <div id="recentList"></div>
+    </div>
+
+    <div class="saved">
+      <h3>Saved Messages</h3>
+      <div id="savedList"></div>
+    </div>
+  </div>
+
+  <script>
+    const backgrounds = {
+      overwhelmed: "linear-gradient(180deg, #0f172a, #1e293b)",
+      not_okay: "linear-gradient(180deg, #334155, #0f172a)",
+      need_space: "linear-gradient(180deg, #1e293b, #0f172a)",
+      burned_out: "linear-gradient(180deg, #475569, #1e293b)",
+      miss_you: "linear-gradient(180deg, #7c3aed, #1e293b)",
+      love_you: "linear-gradient(180deg, #be185d, #1e293b)",
+      stressed: "linear-gradient(180deg, #7c2d12, #1e293b)",
+      thinking_of_you: "linear-gradient(180deg, #1d4ed8, #1e293b)"
+    };
+
+    let currentFeeling = "overwhelmed";
+
+    function titleCase(value) {
+      return value.charAt(0).toUpperCase() + value.slice(1);
+    }
+
+    function updateBackground() {
+      document.body.style.background = backgrounds[currentFeeling] || backgrounds.overwhelmed;
+    }
+
+    function renderSaved() {
+      const items = JSON.parse(localStorage.getItem("sendrSaved") || "[]");
+      document.getElementById("savedCount").innerText = "Saved: " + items.length;
+
+      const list = document.getElementById("savedList");
+      if (!items.length) {
+        list.innerHTML = '<div class="savedItem"><div class="savedText">Nothing saved yet.</div></div>';
+      } else {
+        list.innerHTML = items.map(item => `
+          <div class="savedItem">
+            <div class="savedMeta">${item.feeling} · ${item.person} · ${item.tone}</div>
+            <div class="savedText">${item.message}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function renderRecent() {
+      const items = JSON.parse(localStorage.getItem("sendrRecent") || "[]");
+      const list = document.getElementById("recentList");
+
+      if (!items.length) {
+        list.innerHTML = '<div class="savedItem"><div class="savedText">Nothing generated yet.</div></div>';
+      } else {
+        list.innerHTML = items.map(item => `
+          <div class="savedItem">
+            <div class="savedMeta">${item.feeling} · ${item.person} · ${item.tone}</div>
+            <div class="savedText">${item.message}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function requestMessage(refine = "none") {
+      const person = document.getElementById("person").value;
+      const tone = document.getElementById("tone").value;
+      const context = document.getElementById("context").value.trim();
+      const last = document.getElementById("message").innerText;
+      const initial = last === "Pick a feeling and generate a message.";
+
+      let url = "/api/message?feeling=" + encodeURIComponent(currentFeeling)
+        + "&person=" + encodeURIComponent(person)
+        + "&tone=" + encodeURIComponent(tone)
+        + "&context=" + encodeURIComponent(context)
+        + "&refine=" + encodeURIComponent(refine);
+
+      if (!initial) {
+        url += "&last=" + encodeURIComponent(last);
+      }
+
+      const res = await fetch(url);
+      return res.json();
+    }
+
+    async function generateMessage() {
+      try {
+        const person = document.getElementById("person").value;
+        const data = await requestMessage("none");
+
+        document.getElementById("messageLabel").innerText = data.label;
+        document.getElementById("message").innerText = data.message;
+        document.getElementById("toneUsed").innerText = "Tone: " + titleCase(data.toneUsed);
+
+        const recent = JSON.parse(localStorage.getItem("sendrRecent") || "[]");
+        recent.unshift({
+          feeling: data.label,
+          person,
+          tone: data.toneUsed,
+          message: data.message
+        });
+        localStorage.setItem("sendrRecent", JSON.stringify(recent.slice(0, 12)));
+        renderRecent();
+
+        updateBackground();
+      } catch {
+        document.getElementById("message").innerText = "Couldn’t generate a message right now.";
+      }
+    }
+
+    async function refineMessage(type) {
+      const current = document.getElementById("message").innerText;
+      if (current === "Pick a feeling and generate a message.") return;
+
+      try {
+        const person = document.getElementById("person").value;
+        const data = await requestMessage(type);
+
+        document.getElementById("messageLabel").innerText = data.label;
+        document.getElementById("message").innerText = data.message;
+        document.getElementById("toneUsed").innerText = "Tone: " + titleCase(data.toneUsed);
+
+        const recent = JSON.parse(localStorage.getItem("sendrRecent") || "[]");
+        recent.unshift({
+          feeling: data.label,
+          person,
+          tone: data.toneUsed,
+          message: data.message
+        });
+        localStorage.setItem("sendrRecent", JSON.stringify(recent.slice(0, 12)));
+        renderRecent();
+      } catch {}
+    }
+
+    async function copyMessage() {
+      const message = document.getElementById("message").innerText;
+      if (message === "Pick a feeling and generate a message.") return;
+
+      try {
+        await navigator.clipboard.writeText(message);
+      } catch {}
+    }
+
+    async function shareMessage() {
+      const message = document.getElementById("message").innerText;
+      if (message === "Pick a feeling and generate a message.") return;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: message });
+        } catch {}
+      } else {
+        await copyMessage();
+      }
+    }
+
+    function saveMessage() {
+      const message = document.getElementById("message").innerText;
+      if (message === "Pick a feeling and generate a message.") return;
+
+      const person = document.getElementById("person").value;
+      const tone = document.getElementById("toneUsed").innerText.replace("Tone: ", "").toLowerCase();
+
+      const saved = JSON.parse(localStorage.getItem("sendrSaved") || "[]");
+      saved.unshift({
+        feeling: document.getElementById("messageLabel").innerText,
+        person,
+        tone,
+        message
+      });
+
+      localStorage.setItem("sendrSaved", JSON.stringify(saved.slice(0, 20)));
+      renderSaved();
+    }
+
+    document.querySelectorAll(".chip").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        currentFeeling = button.dataset.feeling;
+        document.getElementById("messageLabel").innerText = button.innerText;
+        document.getElementById("toneUsed").innerText = "Tone: " + titleCase(document.getElementById("tone").value);
+        document.getElementById("message").innerText = "Pick a feeling and generate a message.";
+        updateBackground();
+      });
+    });
+
+    document.getElementById("tone").addEventListener("change", () => {
+      document.getElementById("toneUsed").innerText = "Tone: " + titleCase(document.getElementById("tone").value);
+    });
+
+    updateBackground();
+    renderSaved();
+    renderRecent();
+    document.getElementById("toneUsed").innerText = "Tone: " + titleCase(document.getElementById("tone").value);
+  </script>
+</body>
+</html>

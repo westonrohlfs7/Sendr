@@ -1,0 +1,12 @@
+{
+  "name": "sendr",
+  "version": "1.0.0",
+  "description": "Say what you can't say.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
